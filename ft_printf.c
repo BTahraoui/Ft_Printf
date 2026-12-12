@@ -6,14 +6,61 @@
 /*   By: batahrao <batahrao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 12:04:00 by batahrao          #+#    #+#             */
-/*   Updated: 2026/12/08 13:02:06 by batahrao         ###   ########.fr       */
+/*   Updated: 2026/12/12 17:28:22 by batahrao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-
-int ft_printf(const char *, ...)
+static int	is_format_correct(char format)
 {
-    va_list
+	return ((format == 'c') || (format == 's') || (format == 'd')
+		|| (format == 'i') || (format == '%'));
+}
+
+static int	format_checker(va_list args, char format)
+{
+	int	line;
+
+	line = 0;
+	if (format == '%')
+		line = ft_putchar('%');
+	else if (format == 'c')
+		line = ft_putchar(va_arg(args, int));
+	else if (format == 's')
+		line = ft_putstr(va_arg(args, char *));
+	else if ((format == 'd') || (format == 'i'))
+		line = ft_putnbr(va_arg(args, int));
+	if (line == -1)
+		return (-1);
+	return (line);
+}
+
+int	ft_printf(const char *format, ...)
+{
+	size_t	i;
+	int		count;
+	int		check;
+	va_list	args;
+
+	va_start(args, format);
+	if (!format)
+		return (-1);
+	i = 0;
+	count = 0;
+	while (format[i])
+	{
+		if (format[i] == '%' && !format[i + 1])
+			check = -1;
+		else if (format[i] == '%' && is_format_correct(format[i + 1]))
+			check = format_checker(args, format[i++ + 1]);
+		else
+			check = ft_putchar(format[i]);
+		if (check != -1)
+			count += check;
+		else
+			return (va_end(args), -1);
+		i++;
+	}
+	return (va_end(args), count);
 }
