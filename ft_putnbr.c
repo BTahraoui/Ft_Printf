@@ -6,30 +6,32 @@
 /*   By: batahrao <batahrao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 18:57:08 by batahrao          #+#    #+#             */
-/*   Updated: 2026/12/12 18:02:32 by batahrao         ###   ########.fr       */
+/*   Updated: 2026/12/13 11:58:35 by batahrao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-static long	count_num(int nb)
+static int	print_digits(long number)
 {
-	long	copy_number;
-	long	count;
+	char	buff[11];
+	int		i;
+	int		count;
 
-	copy_number = (long)nb;
-	count = 0;
-	if (copy_number == 0)
-		return (1);
-	if (copy_number < 0)
+	i = 0;
+	if (number == 0)
+		buff[i++] = '0';
+	while (number > 0)
 	{
-		count = 1;
-		copy_number = -copy_number;
+		buff[i++] = (number % 10) + '0';
+		number /= 10;
 	}
-	while (copy_number > 0)
+	count = i;
+	while (i > 0)
 	{
-		copy_number = copy_number / 10;
-		count++;
+		i--;
+		if (ft_putchar(buff[i]) == -1)
+			return (-1);
 	}
 	return (count);
 }
@@ -37,17 +39,22 @@ static long	count_num(int nb)
 int	ft_putnbr(int nb)
 {
 	long	number;
-	long	counter;
+	int		counter;
+	int		check;
 
 	number = (long)nb;
-    counter = count_num(number);
+	counter = 0;
 	if (number < 0)
 	{
-		ft_putchar('-');
+		if (ft_putchar('-') == -1)
+			return (-1);
+		counter++;
 		number = -number;
 	}
-	if (number >= 10)
-		ft_putnbr(number / 10);
-	ft_putchar((number % 10) + 48);
+	check = 0;
+	check = print_digits(number);
+	if (check == -1)
+		return (-1);
+	counter += check;
 	return (counter);
 }
