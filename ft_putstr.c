@@ -15,13 +15,16 @@
 int	ft_putstr(char *str)
 {
 	size_t	i;
+	int		check;
 
-    i = 0;
+	i = 0;
 	if (!str)
 		return (ft_putstr("(null)"));
 	while (str[i])
 	{
-		ft_putchar(str[i]);
+		check = ft_putchar(str[i]);
+		if (check == -1)
+			return (-1);
 		i++;
 	}
 	return (i);

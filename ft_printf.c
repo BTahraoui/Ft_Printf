@@ -6,7 +6,7 @@
 /*   By: batahrao <batahrao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 12:04:00 by batahrao          #+#    #+#             */
-/*   Updated: 2026/12/12 17:28:22 by batahrao         ###   ########.fr       */
+/*   Updated: 2026/12/14 17:58:37 by batahrao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,9 @@
 
 static int	is_format_correct(char format)
 {
-	return ((format == 'c') || (format == 's') || (format == 'd')
-		|| (format == 'i') || (format == '%'));
+	return ((format == 'c') || (format == 's') || (format == 'p')
+		|| (format == 'd') || (format == 'i') || (format == 'u')
+		|| (format == 'x') || (format == 'X') || (format == '%'));
 }
 
 static int	format_checker(va_list args, char format)
@@ -31,6 +32,12 @@ static int	format_checker(va_list args, char format)
 		line = ft_putstr(va_arg(args, char *));
 	else if ((format == 'd') || (format == 'i'))
 		line = ft_putnbr(va_arg(args, int));
+	else if ((format == 'X') || (format == 'x'))
+		line = ft_puthex(format, va_arg(args, unsigned int));
+	else if (format == 'p')
+		line = ft_putptr(va_arg(args, void *));
+	else if (format == 'u')
+		line = ft_putunsigned(va_arg(args, unsigned int));
 	if (line == -1)
 		return (-1);
 	return (line);
@@ -45,7 +52,7 @@ int	ft_printf(const char *format, ...)
 
 	va_start(args, format);
 	if (!format)
-		return (-1);
+		return (va_end(args), -1);
 	i = 0;
 	count = 0;
 	while (format[i])

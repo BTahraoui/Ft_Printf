@@ -6,7 +6,7 @@
 /*   By: batahrao <batahrao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 13:48:15 by batahrao          #+#    #+#             */
-/*   Updated: 2026/12/14 14:44:44 by batahrao         ###   ########.fr       */
+/*   Updated: 2026/12/14 17:23:42 by batahrao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ int	ft_puthex(char format, unsigned int nb)
 		return (-1);
 	if (format == 'X')
 		hex = "0123456789ABCDEF";
-	else if (format == 'x')
+	else
 		hex = "0123456789abcdef";
 	counter = ft_printhex(hex, nb);
 	if (counter == -1)

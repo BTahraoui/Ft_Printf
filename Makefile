@@ -1,5 +1,6 @@
 NAME = libftprintf.a
-OBJS = ft_printf.o ft_putstr.o ft_putchar.o ft_putnbr.o\
+OBJS = ft_printf.o ft_putstr.o ft_putchar.o ft_putnbr.o \
+	   ft_putptr.o ft_puthex.o ft_putunisgned.o
 
 all : $(NAME)
 $(NAME) : $(OBJS)
