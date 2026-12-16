@@ -6,7 +6,7 @@
 /*   By: batahrao <batahrao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 12:04:00 by batahrao          #+#    #+#             */
-/*   Updated: 2026/12/14 17:58:37 by batahrao         ###   ########.fr       */
+/*   Updated: 2026/12/15 17:29:39 by batahrao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,8 @@ static int	is_format_correct(char format)
 {
 	return ((format == 'c') || (format == 's') || (format == 'p')
 		|| (format == 'd') || (format == 'i') || (format == 'u')
-		|| (format == 'x') || (format == 'X') || (format == '%'));
+		|| (format == 'x') || (format == 'X') || (format == '%')
+		|| (format == 'k'));
 }
 
 static int	format_checker(va_list args, char format)
@@ -43,6 +44,18 @@ static int	format_checker(va_list args, char format)
 	return (line);
 }
 
+static int	handle_char(va_list args, const char *format, size_t *i)
+{
+	if (format[*i] == '%' && !format[*i + 1])
+		return (-1);
+	if (format[*i] == '%' && is_format_correct(format[*i + 1]))
+	{
+		(*i)++;
+		return (format_checker(args, format[*i]));
+	}
+	return (ft_putchar(format[*i]));
+}
+
 int	ft_printf(const char *format, ...)
 {
 	size_t	i;
@@ -50,24 +63,22 @@ int	ft_printf(const char *format, ...)
 	int		check;
 	va_list	args;
 
-	va_start(args, format);
 	if (!format)
-		return (va_end(args), -1);
+		return (-1);
+	va_start(args, format);
 	i = 0;
 	count = 0;
 	while (format[i])
 	{
-		if (format[i] == '%' && !format[i + 1])
-			check = -1;
-		else if (format[i] == '%' && is_format_correct(format[i + 1]))
-			check = format_checker(args, format[i++ + 1]);
-		else
-			check = ft_putchar(format[i]);
-		if (check != -1)
-			count += check;
-		else
-			return (va_end(args), -1);
+		check = handle_char(args, format, &i);
+		if (check == -1)
+		{
+			va_end(args);
+			return (-1);
+		}
+		count += check;
 		i++;
 	}
-	return (va_end(args), count);
+	va_end(args);
+	return (count);
 }
