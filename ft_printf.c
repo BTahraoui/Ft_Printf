@@ -6,7 +6,7 @@
 /*   By: batahrao <batahrao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 12:04:00 by batahrao          #+#    #+#             */
-/*   Updated: 2026/12/15 17:29:39 by batahrao         ###   ########.fr       */
+/*   Updated: 2026/12/16 17:14:14 by batahrao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,8 +16,7 @@ static int	is_format_correct(char format)
 {
 	return ((format == 'c') || (format == 's') || (format == 'p')
 		|| (format == 'd') || (format == 'i') || (format == 'u')
-		|| (format == 'x') || (format == 'X') || (format == '%')
-		|| (format == 'k'));
+		|| (format == 'x') || (format == 'X') || (format == '%'));
 }
 
 static int	format_checker(va_list args, char format)
